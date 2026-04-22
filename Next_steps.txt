@@ -1,0 +1,14 @@
+The original approach it's to use an hexagonal code structure to divide the bussines logic from the API / repository implementation
+
+I created packages to split the bussiness logic
+* models = Definition of all the entities in the project without any external package
+* use_case = Definition of the use cases in the project. Uses abstract classes to define all the contracts in the methods
+* services = Implementation of the use cases for each bussiness entity
+* repository: Postgresql implementation of the repository layer. Creates the config and the required ORM classes
+* API: FastAPI implementation of the solution, contains routes to split by entities the different endpoints.
+
+For this solution I would like to improve the implementation of the schemas in all the different layers in the app.
+For example, I will create a schemas package inside the domain to define the communication between the services and repository layers
+
+Additional, I'll implement security by using security FastAPI middleware in the app.
+Also, I'll like to implement pagination in the repository layer.
